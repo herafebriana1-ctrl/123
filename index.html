@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#078b56">
+<meta name="description" content="MY FINANCE - Kelola Keuangan, Raih Masa Depan">
+<link rel="manifest" href="manifest.json">
+<title>MY FINANCE</title>
+<style>
+:root{--green:#079957;--deep:#087b50;--mint:#e8f8ef;--ink:#101820;--muted:#697586;--line:#edf0f2;--blue:#2388e8;--orange:#ffae2d;--shadow:0 5px 22px rgba(18,48,38,.08)}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:88px}
+button,input,select{font:inherit}button{cursor:pointer}
+.top{height:205px;padding:calc(env(safe-area-inset-top) + 24px) 22px 70px;color:#fff;background:radial-gradient(circle at 82% 10%,#20b66f 0,transparent 30%),linear-gradient(135deg,#078b59,#087b50);border-radius:0 0 0 0;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-70px;top:-150px;background:#ffffff0d}
+.brand{display:flex;align-items:center;gap:13px;position:relative;z-index:1}.brand-icon{width:62px;height:62px;display:grid;place-items:center;font-size:39px;background:#ffffff18;border-radius:16px}.brand h1{font-size:23px;line-height:1.1;margin:0 0 5px;font-weight:850;letter-spacing:.2px}.brand p{font-size:14px;margin:0;opacity:.95}.bell{margin-left:auto;border:0;background:transparent;color:white;font-size:27px;position:relative}.dot{position:absolute;right:-2px;top:-2px;background:#ff4255;border-radius:50%;font-size:12px;font-weight:800;padding:2px 6px}
+main{max-width:780px;margin:-73px auto 0;padding:0 16px;position:relative;z-index:2}.asset-card{background:linear-gradient(110deg,#fff,#f1faf5);border-radius:24px;padding:23px 22px 19px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;min-height:160px}.eyebrow{font-size:17px;font-weight:750;margin-bottom:8px}.total{font-size:clamp(30px,7vw,42px);font-weight:850;letter-spacing:-1.3px;white-space:nowrap}.growth{margin-top:7px;font-size:16px;font-weight:600}.growth b{color:var(--green)}.growth span{color:#111;font-weight:500}.asset-art{font-size:65px;line-height:1;filter:saturate(1.1);padding-left:6px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 8px 18px}.quick-card{border:1px solid #f0f2f2;background:linear-gradient(140deg,#f4fbf7,#f2f4f5);border-radius:18px;text-align:center;padding:14px 5px 13px;box-shadow:0 3px 12px #193d2a08;min-width:0}.quick-card .emoji{font-size:30px;display:block;margin-bottom:7px}.quick-card .name{font-size:14px;margin-bottom:5px}.quick-card strong{font-size:clamp(13px,3.4vw,17px);white-space:nowrap}
+.panel{background:#fff;border:1px solid #f0f2f4;border-radius:22px;padding:17px;margin-bottom:14px;box-shadow:0 3px 15px rgba(15,40,30,.035)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel h2{font-size:19px;margin:0;font-weight:800}.select{border:0;background:#f1f3f5;border-radius:13px;padding:9px 12px;color:#343b43}
+.summary-content{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}.donut{width:min(190px,100%);aspect-ratio:1;border-radius:50%;margin:auto;background:conic-gradient(#0aa75b 0 40%,#ffad2e 40% 70%,#3298e8 70% 100%);display:grid;place-items:center;position:relative}.donut:after{content:"";position:absolute;width:55%;height:55%;border-radius:50%;background:white}.donut-label{position:relative;z-index:1;text-align:center;font-size:14px;line-height:1.4}.donut-label b{font-size:17px;display:block}.legend{display:grid;gap:18px}.legend-row{display:grid;grid-template-columns:13px 1fr auto;align-items:center;gap:9px;font-size:16px}.swatch{width:12px;height:12px;border-radius:50%}.legend-row b{font-size:16px}
+.goal{background:linear-gradient(110deg,#e6f8ed,#dff5e7);border-radius:20px;padding:16px 18px;margin:0 0 16px}.goal-top{display:flex;align-items:center;gap:12px}.goal-icon{font-size:36px}.goal-title{font-weight:800;flex:1}.goal-percent{font-size:23px;font-weight:850}.bar{height:11px;background:#dce6e2;border-radius:20px;overflow:hidden;margin:8px 0 5px}.bar i{height:100%;display:block;background:#08b969;border-radius:20px}.goal-foot{text-align:right;font-size:13px;font-weight:650}
+.section-line{display:flex;align-items:center;justify-content:space-between;margin:17px 0 12px}.section-line h2{font-size:19px;margin:0}.see{border:0;background:none;color:var(--green);font-weight:700}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.menu-item{border:1px solid #e9eff0;border-radius:17px;background:#f5faf8;min-height:82px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#17212a}.menu-item .ico{font-size:27px}.menu-item span:last-child{font-size:13px}.menu-item:nth-child(2),.menu-item:nth-child(5){background:#f0f7ff}.menu-item:nth-child(3){background:#fff8ed}.menu-item:nth-child(4),.menu-item:nth-child(8){background:#f7f2ff}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:78px;padding:7px 8px calc(env(safe-area-inset-bottom) + 5px);background:#fffffff2;backdrop-filter:blur(12px);border-top:1px solid #edf0f0;display:flex;justify-content:space-around;align-items:center;z-index:10;box-shadow:0 -4px 18px #122b1b0a}.nav{border:0;background:transparent;color:#7b8794;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:650;min-width:58px}.nav .ni{font-size:23px}.nav.active{color:var(--green)}.fab{width:58px;height:58px;border:0;border-radius:50%;background:#079c60;color:white;font-size:34px;box-shadow:0 5px 14px #079c6044;margin-top:-28px}
+.page{display:none}.page.active{display:block}.subhead{margin:-73px -16px 15px;padding:20px 20px 22px;background:linear-gradient(135deg,#078b59,#087b50);color:white;border-radius:0 0 28px 28px;display:flex;align-items:center;gap:13px;min-height:100px}.back{border:0;background:none;color:#fff;font-size:27px}.subhead h1{font-size:25px;margin:0;flex:1}.add{border:1px solid #ffffff55;background:#08b86b;color:#fff;border-radius:30px;padding:11px 18px;font-weight:750}.detail-card{background:linear-gradient(120deg,#f1f7ff,#eaf3fc);border-radius:26px;padding:22px 16px;display:flex;align-items:center;gap:14px;margin-bottom:14px}.detail-emoji{font-size:72px}.detail-card h2{font-size:19px;margin:0 0 5px}.detail-total{font-size:clamp(25px,6vw,37px);font-weight:850;white-space:nowrap}.chart-panel{padding:16px 12px 10px}.chart{width:100%;height:180px;display:block}.months{display:flex;justify-content:space-around;color:#222;font-size:13px;margin-top:-1px}.list-title{font-size:19px;font-weight:800;margin:0 0 13px}.entry{border:1px solid #edf0f2;border-radius:19px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:10px;box-shadow:0 2px 10px #1c382008}.entry-icon{width:54px;height:54px;border-radius:16px;background:#f0f5ff;display:grid;place-items:center;font-size:27px;flex:none}.entry-main{min-width:0;flex:1}.entry-name{font-weight:800;margin-bottom:5px}.entry-sub{color:var(--muted);font-size:13px}.entry-amount{font-weight:800;white-space:nowrap;font-size:15px}.entry .bar{height:9px;margin:9px 0 0}.tips{background:linear-gradient(110deg,#e7f8ec,#e0f5e7);border:1px solid #c9f0d7;border-radius:22px;padding:18px;margin-top:16px}.tips b{display:block;margin-bottom:7px}.tips p{margin:0;line-height:1.45}
+.form-panel{margin-bottom:15px}.field{display:block;margin:12px 0}.field span{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #dce4e1;border-radius:12px;padding:12px;background:#fff}.primary{width:100%;border:0;background:var(--green);color:white;border-radius:13px;padding:13px;font-weight:800;margin-top:8px}.entry-actions{display:flex;gap:8px}.small-btn{border:0;background:#edf7f1;color:#07864f;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700}
+.empty{padding:22px;text-align:center;color:var(--muted)}.transaction{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.transaction .entry-icon{width:44px;height:44px}.positive{color:#079957}.negative{color:#e04d4d}
+@media(min-width:700px){main{padding:0 24px}.top{padding-left:max(24px,calc((100% - 732px)/2));padding-right:max(24px,calc((100% - 732px)/2))}.asset-card{padding:25px 30px}.quick{margin-left:12px;margin-right:12px}.bottom{left:50%;transform:translateX(-50%);width:min(100%,780px);border-radius:20px 20px 0 0}}
+@media(max-width:380px){main{padding:0 11px}.asset-card{padding:18px 15px}.quick{gap:7px;margin-left:2px;margin-right:2px}.quick-card{padding:12px 2px}.quick-card .name{font-size:12px}.summary-content{grid-template-columns:1fr 1fr;gap:6px}.legend-row{font-size:13px;gap:6px}.legend-row b{font-size:13px}.menu-grid{gap:6px}.menu-item{min-height:76px}.subhead{margin-left:-11px;margin-right:-11px;padding-left:14px;padding-right:14px}}
+
+/* Penyesuaian layar HP: lebih ringkas, lebar aman, dan tidak melebar */
+html, body { width:100%; max-width:100%; overflow-x:hidden; }
+img, svg, canvas { max-width:100%; }
+@media (max-width:600px) {
+  body { padding-bottom:76px; }
+  .top { height:174px; padding:calc(env(safe-area-inset-top) + 15px) 16px 58px; }
+  .brand { gap:10px; }
+  .brand-icon { width:50px; height:50px; font-size:31px; border-radius:14px; }
+  .brand h1 { font-size:20px; }
+  .brand p { font-size:12px; }
+  main { width:100%; max-width:100%; margin:-61px auto 0; padding:0 12px; }
+  .asset-card { min-height:126px; padding:16px 15px 14px; border-radius:20px; }
+  .eyebrow { font-size:14px; margin-bottom:5px; }
+  .total { font-size:clamp(24px,6.5vw,32px); letter-spacing:-.8px; }
+  .growth { font-size:13px; margin-top:5px; }
+  .asset-art { font-size:48px; }
+  .quick { gap:7px; margin:10px 2px 12px; }
+  .quick-card { padding:10px 3px 9px; border-radius:14px; }
+  .quick-card .emoji { font-size:24px; margin-bottom:4px; }
+  .quick-card .name { font-size:12px; margin-bottom:3px; }
+  .quick-card strong { font-size:clamp(11px,3vw,14px); }
+  .panel { padding:13px; border-radius:18px; margin-bottom:10px; }
+  .panel h2, .section-line h2 { font-size:16px; }
+  .panel-head { margin-bottom:9px; }
+  .select { padding:7px 9px; font-size:12px; }
+  .summary-content { gap:8px; }
+  .donut { width:min(150px,100%); }
+  .donut-label { font-size:12px; }
+  .donut-label b { font-size:15px; }
+  .legend { gap:12px; }
+  .legend-row, .legend-row b { font-size:13px; }
+  .goal { padding:12px 13px; border-radius:17px; margin-bottom:12px; }
+  .goal-icon { font-size:29px; }
+  .goal-title { font-size:13px; }
+  .goal-percent { font-size:19px; }
+  .bar { height:9px; margin:6px 0 4px; }
+  .goal-foot { font-size:11px; }
+  .section-line { margin:12px 0 9px; }
+  .menu-grid { gap:7px; }
+  .menu-item { min-height:66px; padding:7px 3px 6px; border-radius:13px; gap:2px; }
+  .menu-item .ico { font-size:22px; }
+  .menu-item span:last-child { font-size:11px; }
+  .bottom { height:70px; padding:5px 5px calc(env(safe-area-inset-bottom) + 4px); }
+  .nav { min-width:52px; font-size:11px; gap:1px; }
+  .nav .ni { font-size:21px; }
+  .fab { width:51px; height:51px; font-size:30px; margin-top:-23px; }
+  .subhead { margin:-61px -12px 12px; min-height:82px; padding:14px 14px 17px; gap:8px; border-radius:0 0 22px 22px; }
+  .subhead h1 { font-size:21px; }
+  .add { padding:9px 12px; font-size:12px; }
+  .detail-card { padding:15px 12px; gap:10px; border-radius:20px; margin-bottom:10px; }
+  .detail-emoji { font-size:52px; }
+  .detail-card h2 { font-size:16px; }
+  .detail-total { font-size:clamp(22px,5.8vw,30px); }
+  .chart { height:145px; }
+  .entry { padding:10px; gap:8px; margin-bottom:8px; border-radius:15px; }
+  .entry-icon { width:43px; height:43px; font-size:22px; border-radius:13px; }
+  .entry-name { font-size:13px; margin-bottom:3px; }
+  .entry-sub { font-size:11px; }
+  .entry-amount { font-size:12px; }
+  .small-btn { padding:5px 7px; font-size:10px; }
+  .tips { padding:13px; border-radius:17px; margin-top:12px; font-size:13px; }
+  .field input, .field select { padding:10px; }
+}
+@media (max-width:360px) {
+  main { padding-left:9px; padding-right:9px; }
+  .asset-card { padding-left:12px; padding-right:12px; }
+  .total { font-size:23px; }
+  .asset-art { font-size:40px; }
+  .legend-row, .legend-row b { font-size:12px; }
+  .menu-grid { gap:5px; }
+  .menu-item { min-height:62px; }
+  .subhead { margin-left:-9px; margin-right:-9px; }
+}
+
+</style>
+</head>
+<body>
+<header class="top" id="homeTop">
+ <div class="brand"><div class="brand-icon">👛</div><div><h1>MY FINANCE</h1><p>Kelola Keuangan, Raih Masa Depan</p></div><button class="bell" aria-label="Notifikasi">♧<span class="dot">2</span></button></div>
+</header>
+<main>
+<section class="page active" id="homePage">
+ <div class="asset-card"><div><div class="eyebrow">Total Aset Kamu ◉</div><div class="total" id="totalAssets">Rp 48.500.000</div><div class="growth">▲ <b>+5.2%</b> <span>dari bulan lalu</span></div></div><div class="asset-art">📈</div></div>
+ <div class="quick">
+  <button class="quick-card" data-page="savings"><span class="emoji">🐷</span><div class="name">Tabungan</div><strong id="quickSavings">Rp 12.000.000</strong></button>
+  <button class="quick-card" data-page="investments"><span class="emoji">📊</span><div class="name">Investasi</div><strong id="quickInvestments">Rp 20.000.000</strong></button>
+  <button class="quick-card" data-page="debts"><span class="emoji">🤝</span><div class="name">Hutang</div><strong id="quickDebts">Rp 5.000.000</strong></button>
+ </div>
+ <div class="panel"><div class="panel-head"><h2>Ringkasan Keuangan</h2><select class="select" aria-label="Periode"><option>Bulan Ini</option><option>6 Bulan</option><option>Tahun Ini</option></select></div>
+  <div class="summary-content"><div class="donut"><div class="donut-label">Rp<b id="incomeCenter">30.000.000</b>Pemasukan</div></div><div class="legend"><div class="legend-row"><i class="swatch" style="background:#0aa75b"></i>Tabungan <b>40%</b></div><div class="legend-row"><i class="swatch" style="background:#3298e8"></i>Investasi <b>30%</b></div><div class="legend-row"><i class="swatch" style="background:#ffad2e"></i>Pengeluaran <b>30%</b></div></div></div>
+ </div>
+ <div class="goal"><div class="goal-top"><span class="goal-icon">🎯</span><span class="goal-title">Goals: Beli Motor</span><span class="goal-percent">70%</span></div><div class="bar"><i style="width:70%"></i></div><div class="goal-foot">Rp 14.000.000 / Rp 20.000.000</div></div>
+ <div class="section-line"><h2>Menu Utama</h2><button class="see" data-page="more">Lihat Semua →</button></div>
+ <div class="menu-grid">
+  <button class="menu-item" data-page="savings"><span class="ico">👛</span><span>Tabungan</span></button><button class="menu-item" data-page="investments"><span class="ico">📊</span><span>Investasi</span></button><button class="menu-item" data-page="debts"><span class="ico">🤝</span><span>Hutang</span></button><button class="menu-item" data-page="goals"><span class="ico">🎯</span><span>Goals</span></button>
+  <button class="menu-item" data-page="transactions"><span class="ico">📄</span><span>Transaksi</span></button><button class="menu-item" data-page="reports"><span class="ico">📈</span><span>Laporan</span></button><button class="menu-item" data-page="settings"><span class="ico">⚙️</span><span>Pengaturan</span></button><button class="menu-item" data-page="more"><span class="ico">✦</span><span>Lainnya</span></button>
+ </div>
+</section>
+<section class="page" id="savingsPage">
+ <div class="subhead"><button class="back" data-page="home">‹</button><h1>Tabungan</h1><button class="add" data-add="savings">＋ Tambah</button></div>
+ <div class="detail-card"><div class="detail-emoji">🐷</div><div><h2>Total Tabungan</h2><div class="detail-total" id="savingsTotal">Rp 12.000.000</div><div class="growth">▲ <b>+10%</b> <span>dari bulan lalu</span></div></div></div>
+ <div class="panel chart-panel"><svg class="chart" viewBox="0 0 500 170" preserveAspectRatio="none"><g stroke="#e6edf0" stroke-width="1"><path d="M15 25H490M15 70H490M15 115H490M15 155H490"/><path d="M35 10V155M120 10V155M205 10V155M290 10V155M375 10V155M460 10V155"/></g><path d="M35 112 L120 99 L205 84 L290 68 L375 59 L460 45 L460 155 L35 155Z" fill="#12b968" opacity=".13"/><path d="M35 112 L120 99 L205 84 L290 68 L375 59 L460 45" fill="none" stroke="#079b4d" stroke-width="3"/><g fill="#079b4d" stroke="white" stroke-width="2"><circle cx="35" cy="112" r="7"/><circle cx="120" cy="99" r="7"/><circle cx="205" cy="84" r="7"/><circle cx="290" cy="68" r="7"/><circle cx="375" cy="59" r="7"/><circle cx="460" cy="45" r="7"/></g></svg><div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span></div></div>
+ <div class="panel"><h2 class="list-title">Daftar Tabungan</h2><div id="savingsList"></div></div>
+ <div class="tips"><b>💡 Tips Keuangan 💡</b><p>Usahakan menyisihkan minimal 20% dari penghasilan untuk tabungan dan investasi ya!</p><div style="text-align:right;font-size:40px">📈</div></div>
+</section>
+<section class="page" id="investmentsPage"><div class="subhead"><button class="back" data-page="home">‹</button><h1>Investasi</h1><button class="add" data-add="investments">＋ Tambah</button></div><div class="detail-card"><div class="detail-emoji">📊</div><div><h2>Total Investasi</h2><div class="detail-total" id="investmentsTotal">Rp 20.000.000</div><div class="growth">▲ <b>+8.4%</b> <span>dari bulan lalu</span></div></div></div><div class="panel"><h2 class="list-title">Portofolio Investasi</h2><div id="investmentsList"></div></div></section>
+<section class="page" id="debtsPage"><div class="subhead"><button class="back" data-page="home">‹</button><h1>Hutang</h1><button class="add" data-add="debts">＋ Tambah</button></div><div class="detail-card"><div class="detail-emoji">🤝</div><div><h2>Total Hutang</h2><div class="detail-total" id="debtsTotal">Rp 5.000.000</div><div class="entry-sub">Catat hutang dan cicilanmu</div></div></div><div class="panel"><h2 class="list-title">Daftar Hutang</h2><div id="debtsList"></div></div></section>
+<section class="page" id="goalsPage"><div class="subhead"><button class="back" data-page="home">‹</button><h1>Goals</h1><button class="add" data-add="goals">＋ Tambah</button></div><div class="panel"><h2 class="list-title">Target Keuangan</h2><div id="goalsList"></div></div></section>
+<section class="page" id="transactionsPage"><div class="subhead"><button class="back" data-page="home">‹</button><h1>Transaksi</h1><button class="add" data-add="transactions">＋ Tambah</button></div><div class="panel"><h2 class="list-title">Riwayat Transaksi</h2><div id="transactionsList"></div></div></section>
+<section class="page" id="reportsPage"><div class="subhead"><button class="back" data-page="home">‹</button><h1>Laporan</h1></div><div class="panel"><h2 class="list-title">Laporan Keuangan</h2><div class="legend"><div class="legend-row">Pemasukan <b class="positive">Rp 30.000.000</b></div><div class="legend-row">Tabungan <b>Rp 12.000.000</b></div><div class="legend-row">Investasi <b>Rp 20.000.000</b></div><div class="legend-row">Pengeluaran <b class="negative">Rp 9.000.000</b></div></div></div></section>
+<section class="page" id="settingsPage"><div class="subhead"><button class="back" data-page="home">‹</button><h1>Pengaturan</h1></div><div class="panel"><h2 class="list-title">Pengaturan Aplikasi</h2><p>Data tersimpan otomatis di perangkat ini.</p><button class="primary" id="resetData">Reset data contoh</button></div></section>
+<section class="page" id="morePage"><div class="subhead"><button class="back" data-page="home">‹</button><h1>Lainnya</h1></div><div class="panel"><div class="menu-grid"><button class="menu-item" data-page="savings">🐷<span>Tabungan</span></button><button class="menu-item" data-page="investments">📊<span>Investasi</span></button><button class="menu-item" data-page="debts">🤝<span>Hutang</span></button><button class="menu-item" data-page="goals">🎯<span>Goals</span></button><button class="menu-item" data-page="transactions">📄<span>Transaksi</span></button><button class="menu-item" data-page="reports">📈<span>Laporan</span></button><button class="menu-item" data-page="settings">⚙️<span>Pengaturan</span></button></div></div></section>
+</main>
+<nav class="bottom"><button class="nav active" data-page="home"><span class="ni">⌂</span>Beranda</button><button class="nav" data-page="transactions"><span class="ni">⇄</span>Transaksi</button><button class="fab" data-add="transactions">＋</button><button class="nav" data-page="reports"><span class="ni">▥</span>Laporan</button><button class="nav" data-page="settings"><span class="ni">♟</span>Profil</button></nav>
+<div id="modal" style="display:none;position:fixed;inset:0;background:#071a13a8;z-index:30;align-items:flex-end;justify-content:center;padding:15px"><div class="panel" style="width:min(100%,520px);margin:0;border-radius:24px 24px 18px 18px"><div class="panel-head"><h2 id="modalTitle">Tambah data</h2><button id="closeModal" style="border:0;background:none;font-size:25px">×</button></div><form id="dataForm"><label class="field"><span>Nama</span><input id="fName" required placeholder="Contoh: Dana Darurat"></label><label class="field"><span>Jumlah (Rp)</span><input id="fAmount" type="number" min="0" required placeholder="500000"></label><label class="field" id="targetField"><span>Target (Rp)</span><input id="fTarget" type="number" min="0" placeholder="1000000"></label><label class="field"><span>Catatan (opsional)</span><input id="fNote" placeholder="Catatan"></label><button class="primary" type="submit">Simpan</button></form></div></div>
+<script>
+const defaults={
+ savings:[{name:"Dana Darurat",amount:5000000,target:10000000,icon:"🏠",color:"#08b969"},{name:"Pendidikan Anak",amount:4000000,target:10000000,icon:"🎓",color:"#2388e8"},{name:"Liburan",amount:3000000,target:5000000,icon:"🌴",color:"#ffb900"}],
+ investments:[{name:"Emas",amount:8000000,icon:"🪙"},{name:"Reksa Dana",amount:7000000,icon:"📈"},{name:"Saham",amount:5000000,icon:"📊"}],
+ debts:[{name:"Cicilan Motor",amount:3000000,icon:"🏍️"},{name:"Pinjaman Pribadi",amount:2000000,icon:"💳"}],
+ goals:[{name:"Beli Motor",amount:14000000,target:20000000,icon:"🏍️",color:"#08b969"},{name:"Dana Rumah",amount:5000000,target:50000000,icon:"🏡",color:"#2388e8"}],
+ transactions:[{name:"Gaji Bulanan",amount:5000000,note:"Pemasukan",type:"in"},{name:"Belanja Bulanan",amount:1200000,note:"Pengeluaran",type:"out"},{name:"Tabungan Dana Darurat",amount:500000,note:"Transfer tabungan",type:"out"}]
+};
+let data=JSON.parse(localStorage.getItem("myFinanceData")||"null")||structuredClone(defaults);
+let currentType="savings";
+const fmt=n=>"Rp "+Number(n||0).toLocaleString("id-ID");
+const sum=k=>data[k].reduce((a,x)=>a+Number(x.amount||0),0);
+function persist(){localStorage.setItem("myFinanceData",JSON.stringify(data));render()}
+function render(){
+ const sv=sum("savings"),iv=sum("investments"),db=sum("debts");
+ document.getElementById("quickSavings").textContent=fmt(sv);document.getElementById("quickInvestments").textContent=fmt(iv);document.getElementById("quickDebts").textContent=fmt(db);
+ document.getElementById("savingsTotal").textContent=fmt(sv);document.getElementById("investmentsTotal").textContent=fmt(iv);document.getElementById("debtsTotal").textContent=fmt(db);
+ document.getElementById("totalAssets").textContent=fmt(sv+iv+3000000+8500000);
+ document.getElementById("savingsList").innerHTML=makeEntries("savings");document.getElementById("investmentsList").innerHTML=makeEntries("investments");document.getElementById("debtsList").innerHTML=makeEntries("debts");document.getElementById("goalsList").innerHTML=makeEntries("goals");document.getElementById("transactionsList").innerHTML=makeTransactions();
+}
+function makeEntries(k){if(!data[k].length)return '<div class="empty">Belum ada data. Tekan Tambah untuk mulai.</div>';return data[k].map((x,i)=>{let pct=x.target?Math.min(100,Math.round(x.amount/x.target*100)):null;return `<div class="entry"><div class="entry-icon">${x.icon||({savings:"🐷",investments:"📊",debts:"🤝",goals:"🎯"}[k])}</div><div class="entry-main"><div class="entry-name">${esc(x.name)}</div><div class="entry-sub">${x.target?"Target: "+fmt(x.target):esc(x.note||({investments:"Aset investasi",debts:"Sisa kewajiban"}[k]||""))}</div>${pct!==null?`<div class="bar"><i style="width:${pct}%;background:${x.color||"#08b969"}"></i></div>`:""}</div><div style="text-align:right"><div class="entry-amount">${fmt(x.amount)}</div>${pct!==null?`<div class="entry-sub">${pct}%</div>`:""}<button class="small-btn" onclick="removeItem('${k}',${i})">Hapus</button></div></div>`}).join("")}
+function makeTransactions(){if(!data.transactions.length)return '<div class="empty">Belum ada transaksi.</div>';return data.transactions.map(x=>`<div class="transaction"><div class="entry-icon">${x.type==="in"?"💰":"🧾"}</div><div class="entry-main"><div class="entry-name">${esc(x.name)}</div><div class="entry-sub">${esc(x.note||"Transaksi")}</div></div><b class="${x.type==="in"?"positive":"negative"}">${x.type==="in"?"+":"−"} ${fmt(x.amount)}</b></div>`).join("")}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.removeItem=(k,i)=>{if(confirm("Hapus data ini?")){data[k].splice(i,1);persist()}};
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));let p=document.getElementById(name+"Page");if(p)p.classList.add("active");document.getElementById("homeTop").style.display=name==="home"?"block":"none";document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===name));window.scrollTo(0,0)}
+document.addEventListener("click",e=>{let p=e.target.closest("[data-page]");if(p)showPage(p.dataset.page);let a=e.target.closest("[data-add]");if(a)openModal(a.dataset.add)});
+function openModal(type){currentType=type;document.getElementById("modalTitle").textContent="Tambah "+({savings:"Tabungan",investments:"Investasi",debts:"Hutang",goals:"Goals",transactions:"Transaksi"}[type]||"Data");document.getElementById("targetField").style.display=["savings","goals"].includes(type)?"block":"none";document.getElementById("modal").style.display="flex";document.getElementById("fName").value="";document.getElementById("fAmount").value="";document.getElementById("fTarget").value="";document.getElementById("fNote").value=""}
+document.getElementById("closeModal").onclick=()=>document.getElementById("modal").style.display="none";
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.style.display="none"});
+document.getElementById("dataForm").onsubmit=e=>{e.preventDefault();let x={name:document.getElementById("fName").value,amount:Number(document.getElementById("fAmount").value),note:document.getElementById("fNote").value,icon:({savings:"🐷",investments:"📊",debts:"🤝",goals:"🎯",transactions:"🧾"})[currentType]};let target=Number(document.getElementById("fTarget").value);if(target)x.target=target;if(currentType==="transactions")x.type="out";if(["savings","goals"].includes(currentType))x.color="#08b969";data[currentType].push(x);document.getElementById("modal").style.display="none";persist()};
+document.getElementById("resetData").onclick=()=>{if(confirm("Kembalikan data contoh?")){data=structuredClone(defaults);persist()}};
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>

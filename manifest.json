@@ -1,0 +1,10 @@
+{
+  "name": "MY FINANCE - Kelola Keuangan",
+  "short_name": "MY FINANCE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#078b56",
+  "description": "Aplikasi pencatatan tabungan, investasi, hutang, goals dan transaksi.",
+  "icons": []
+}
